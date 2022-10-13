@@ -219,5 +219,20 @@ JSON Response:
 |time|JSON Object|{v:{positions ["\n 2006...",...], default: "2006-12-17T12:00:00.000Z", field: null}, ...}|
 |capabilities| JSON Object | {featureInfo: {available: true, formats: ["image/png", "text/xml"]}}|
 
-
 Example: [https://portal.midatlanticocean.org/data_manager/wms_capabilities/?url=https%3A%2F%2Ftds.marine.rutgers.edu%2Fthredds%2Fwms%2Froms%2Fdoppio%2FDopAnV2R3-ini2007_da%2Fmon_ens_means](https://portal.midatlanticocean.org/data_manager/wms_capabilities/?url=https%3A%2F%2Ftds.marine.rutgers.edu%2Fthredds%2Fwms%2Froms%2Fdoppio%2FDopAnV2R3-ini2007_da%2Fmon_ens_means)
+
+### /data_manager/get_layer_catalog_content/[layerID]
+Request HTML to render a catalog entry for a given layer via GET
+
+#### Arguments
+|Argument |Format |Example |
+--- | --- | ---|
+|layerID|string | 5422|
+
+#### Output
+JSON Response:
+| Argument | Type | Example | Notes|
+--- | --- | --- | --- |
+|html|string|`"\n  <div class=\"link-bar\">\n    <span data-toggle=\"tooltip\" data-placement=\"bottom\" title=\"View in Marine Planner\">\n... "`| HTML to render layer as a catalog entry|
+
+Example: [https://portal.midatlanticocean.org/data_manager/get_layer_catalog_content/5422/](https://portal.midatlanticocean.org/data_manager/get_layer_catalog_content/5422/)
