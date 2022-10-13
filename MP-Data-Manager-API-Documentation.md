@@ -78,7 +78,7 @@ JSON Request Status:
 
 Example: [https://portal.midatlanticocean.org/data_manager/get_json](https://portal.midatlanticocean.org/data_manager/get_json)
 
-### get_themes
+### /data_manager/get_themes
 Get JSON of all Themes via GET
 
 `Purpose: reduce delay compared to get_json by substantially reducing content size`
@@ -94,4 +94,15 @@ JSON Request Status:
 
 Example: [https://portal.midatlanticocean.org/data_manager/get_themes](https://portal.midatlanticocean.org/data_manager/get_themes)
 
-
+### /data_manager/get_layer_search_data
+Get JSON Object of all layers ordered by name to support typeahead search field via get.
+#### Arguments
+|Argument |Format |Example |
+--- | --- | ---|
+| None | N/A | N/A|
+#### Output
+JSON Request Status:
+| Argument | Type | Example |
+--- | --- | --- |
+| [layer_name] | JSON Object | {layer:{id:...,name:...,has_sublayers:...,sublayers:[...]},theme:{id:...,name:...,description:...}}|
+Example: [https://portal.midatlanticocean.org/data_manager/get_layer_search_data](https://portal.midatlanticocean.org/data_manager/get_layer_search_data)
