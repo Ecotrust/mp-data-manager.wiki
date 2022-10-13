@@ -162,6 +162,19 @@ JSON Response:
 |legend_title|string|'Atlantic Mackerel 2007-2020'|Optional override for Legend Title|
 |legend_subtitle|string|'mg Carbon/m<sup>2</sup>/day'|Optional additional subtitle to place before legend|
 |show_legend|boolean|true|Set to false to prevent displaying any legends for the layer|
+|description|string|"The purpose of a core abundance area map is to represent the smallest area containing 50% of the predicted abundance of each species. Summing all the cells..."|A description of the layer, it's content, and/or it's methods|
+|overview|string|"Coastal waterfowl species include Black scoter, Common eider, Common loon..."|Information about the data displayed in the layer|
+|data_source|string|"Marine Life Data and Analysis Team V2"|A text description of where the data came from|
+|data_notes|string|'overview notes revised to v2: 20180816 using http://seamap.env.duke.edu/models/mdat/Avian/MDAT_v2_Avian_Summary_of_Changes.pdf'|Notes about the data|
+|kml|string (url)|'http://ocs-gis.ncd.noaa.gov/maritime_boundaries/USMaritimeLimitsNBoundariesKML.kmz'|Link to data if available as KML|
+|data_download|string (url)|"https://seamap.env.duke.edu/models/mdat/#more-information"|Link to download the data, or where the data can be found to download|
+|learn_more|string (url)|'http://seamap.env.duke.edu/models/mdat/'|Link to where a user can learn more about a layer|
+|Metadata|string (url)|"http://seamap.env.duke.edu/models/mdat/Avian/MDAT_Avian_Summary_Products_Metadata.pdf"|Link to any metadata that may be available for the layer|
+|source|string (url)|"https://seamap.env.duke.edu/models/mdat/"|Link to where the data can be found/explored|
+|tiles|string|"coastal-waterfowl-core-abundance-area-mid-atlantic-scale-v2-staging-11041104"|Sluggified layer identifier to display API info for how to include layer in OpenLayers apps|
+|label_field|string|"Name"|Which field should be used for labels and feature identification in reports|
+
+
 
 
 
