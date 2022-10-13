@@ -123,3 +123,46 @@ JSON Response:
 | layers | Array of Objects | [{id:...,name:...,type:...,has_sublayers:...,sublayers:[{...}....]},...] |
 
 Example: [https://portal.midatlanticocean.org/data_manager/get_layers_for_theme/1](https://portal.midatlanticocean.org/data_manager/get_layers_for_theme/1)
+
+### /data_manager/get_layer_details/[layerID]
+Request a JSON object describing a single layer in detail via GET
+
+#### Arguments
+|Argument |Format |Example |
+--- | --- | ---|
+|layerID|string | 4046|
+
+#### Output
+JSON Response:
+| Argument | Type | Example | Notes|
+--- | --- | --- | --- |
+|id|int|4046| The primary key for the layer|
+|name|string|"116th Districts"|The name of the layer|
+|order|int|10|The relative order the layer should appear under the theme|
+|arcgis_layers|int/string/null|"0,12,24"|If layer is ArcREST or ArcFeatureServer, the ID(s) of the layer(s) to pull. If null, 0 is assumed. If multiple, comma separated.|
+|query_by_point|boolean|false|Whether to buffer feature requests to get 'close' results.|
+|proxy_url|boolean|false|If true, request should go to built-in proxy endpoint to avoid CORS issues.|
+|disable_arcgis_attributes|boolean|false|If true, clicking on ArcREST and ArcFeatureServer layers will not query for info|
+|wms_slug|string/null|"temp"|A slugified name for the layer|
+|wms_version|string/null|1.3.0|The version of OGC WMS protocol to use|
+|wms_format|string|"image/png"|What data type to expect in return for layer requests|
+|wms_srs|string/null|"EPSG:3857"|The projection in which to return data|
+|wms_styles|string/null|"boxfill/rainbow"|The name of any WMS-provided styles to apply to results|
+|wms_timing|string/null|"2006-06-17T12:00:00.000Z"|The slice of time for which you want to see data|
+|wms_time_item|sting/null|"EVENT_TIME"|Time Attribute Field, if different from "TIME". Proxy only.|
+|wms_additional|string/null|"&styles=boxfill/rainbow&colorscalerange=3,30&ABOVEMAXCOLOR=transparent&BELOWMINCOLOR=transparent&elevation=-0.9875&autoscalerange=false"|Additional custom query string arguments to be passed to configure requests|
+|wms_info|boolean|false|enable Feature Info requests on click|
+|wms_info_format|string/null|"test/xml"|Available supported feature info formats|
+|[Deprecated] utfurl|string/null|null|Endpoint for UTF Grid if supported|
+|sublayers|array of JSON Objects|[{id:4668,is_sublayer:true,name:"Indigenous Languages"...},...]|Detailed list of sublayers if layer is a parent layer|
+|companion_layers|array of JSON Objects|[{id:4888,name:"Unsurveyed area (avian, annual)"...},...]|Detailed list of any associated companion layers|
+|has_companion|boolean|false|Presence/absence indicator for companion layers|
+|queryable|boolean|false|Select when layers are queryable - e.g. MDAT and CAS|
+|legend|string|"http://portal.midatlanticocean.org/static/legends/BroadCoralTiles500m.png"|Location of a static legend image to override any automatic legends|
+|legend_title|string|'Atlantic Mackerel 2007-2020'|Optional override for Legend Title|
+|legend_subtitle|string|'mg Carbon/m<sup>2</sup>/day'|Optional additional subtitle to place before legend|
+|show_legend|boolean|true|Set to false to prevent displaying any legends for the layer|
+
+
+
+
