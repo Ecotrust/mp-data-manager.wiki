@@ -236,3 +236,20 @@ JSON Response:
 |html|string|`"\n  <div class=\"link-bar\">\n    <span data-toggle=\"tooltip\" data-placement=\"bottom\" title=\"View in Marine Planner\">\n... "`| HTML to render layer as a catalog entry|
 
 Example: [https://portal.midatlanticocean.org/data_manager/get_layer_catalog_content/5422/](https://portal.midatlanticocean.org/data_manager/get_layer_catalog_content/5422/)
+
+### /data_manager/get_catalog_records
+Retrieve a list of catalog records from a GeoPortal v2 instance of Madrona Portal
+#### Arguments
+|Argument |Format |Example |
+--- | --- | ---|
+| None | N/A | N/A|
+#### Output
+JSON Response:
+| Argument | Type | Example |
+--- | --- | --- |
+| records | JSON Object | { 23ef3028380c4262a2777ae4584d607c: {id:"23ef3028380c4262a2777ae4584d607c", title: "Striped Dolphin (Stenella coeruleoalba)" } }, {id: ...}... }|
+| record_name_lookup | JSON Object | {"Striped Dolphin (Stenella coeruleoalba)": ["23ef3028380c4262a2777ae4584d607c"] }|
+|ELASTISEARCH_INDEX| string | "metadata"|
+|CATALOG_TECHNOLOGY| string | "GeoPortal2"|
+
+Example: [https://portal.westcoastoceans.org/data_manager/get_catalog_records](https://portal.westcoastoceans.org/data_manager/get_catalog_records)
