@@ -60,3 +60,21 @@ JSON Request Status:
 | message | string | 'Saved Successfully' |
 | layer | JSON object | {...} |
 | themes | array | [ {...},{...},...] |
+
+### /data_manager/get_json
+Get JSON of all Layers, Themes, and current state via GET
+#### Arguments
+|Argument |Format |Example |
+--- | --- | ---|
+| None | N/A | N/A|
+#### Output
+JSON Request Status:
+| Argument | Type | Example |
+--- | --- | --- |
+| state | JSON Object | {} |
+| layers | Array of Objects | [{...},{...},...]|
+| themes | Array of Objects | [{...},{...},...]|
+| success | Boolean | true |
+
+Example: [https://portal.midatlanticocean.org/data_manager/get_json](https://portal.midatlanticocean.org/data_manager/get_json)
+
