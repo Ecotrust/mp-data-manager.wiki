@@ -74,7 +74,24 @@ JSON Request Status:
 | state | JSON Object | {} |
 | layers | Array of Objects | [{...},{...},...]|
 | themes | Array of Objects | [{...},{...},...]|
-| success | Boolean | true |
+| success | boolean | true |
 
 Example: [https://portal.midatlanticocean.org/data_manager/get_json](https://portal.midatlanticocean.org/data_manager/get_json)
+
+### get_themes
+Get JSON of all Themes via GET
+
+`Purpose: reduce delay compared to get_json by substantially reducing content size`
+#### Arguments
+|Argument |Format |Example |
+--- | --- | ---|
+| None | N/A | N/A|
+#### Output
+JSON Request Status:
+| Argument | Type | Example |
+--- | --- | --- |
+| themes | Array of Objects | [{id:1, name: "administrative", display_name: "Administrative", is_visible: true},{...},...]|
+
+Example: [https://portal.midatlanticocean.org/data_manager/get_themes](https://portal.midatlanticocean.org/data_manager/get_themes)
+
 
