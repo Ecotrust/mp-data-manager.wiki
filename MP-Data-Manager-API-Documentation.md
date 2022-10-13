@@ -253,3 +253,32 @@ JSON Response:
 |CATALOG_TECHNOLOGY| string | "GeoPortal2"|
 
 Example: [https://portal.westcoastoceans.org/data_manager/get_catalog_records](https://portal.westcoastoceans.org/data_manager/get_catalog_records)
+
+### /data_manager/migration/layer_status [in development]
+Get the modification status of all layers and themes for the portal organized by UUID
+#### Arguments
+|Argument |Format |Example |
+--- | --- | ---|
+| None | N/A | N/A|
+#### Output
+JSON Response:
+| Argument | Type | Example |
+--- | --- | --- |
+| themes | JSON Object | { [uuid]: {name: [name], date_modified: [date]}, ...} |
+| layers | JSON Object | { [uuid]: {name: [name], date_modified: [date]}, ...} |
+
+### /data_manager/migration/layer_details [in development]
+Retrieve details for a given list of layers and their themes via POST
+#### Arguments
+|Argument |Format |Example |
+--- | --- | ---|
+| layers | Array | [5422, 5409]|
+#### Output
+JSON Response:
+| Argument | Type | Example |
+--- | --- | --- |
+|status|string|"Error"|
+|message|string|"Unknown"|
+| themes | JSON Object | { [uuid]: {id:1,name:"Administration",order:10,...}, ...} |
+| layers | JSON Object | { [uuid]: {id:839,name:"Birds",order:10,...}, ...} |
+
