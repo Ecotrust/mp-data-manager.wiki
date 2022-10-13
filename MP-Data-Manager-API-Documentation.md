@@ -22,7 +22,7 @@ A simple ViewSet for Layers
 ### [DEPRECATED] /data_manager/layer/[LAYER_ID]
 Updates the details of a particular layer via POST.
 
-#### Arguments
+#### Arguments (PATH)
 |Argument |Format |Example |
 --- | --- | ---|
 |layer_id|string `[A-Za-z0-9_-]+`| 3971|
@@ -107,3 +107,19 @@ JSON Request Status:
 | [layer_name] | JSON Object | {layer:{id:...,name:...,has_sublayers:...,sublayers:[...]},theme:{id:...,name:...,description:...}}|
 
 Example: [https://portal.midatlanticocean.org/data_manager/get_layer_search_data](https://portal.midatlanticocean.org/data_manager/get_layer_search_data)
+
+###  /data_manager/get_layers_for_theme/[THEME_ID]
+Provided a Theme ID, retrieve a JSON representation of the Theme's layers via GET
+
+#### Arguments
+|Argument |Format |Example |
+--- | --- | ---|
+|themeID|string | 1|
+
+#### Output
+JSON Request Status:
+| Argument | Type | Example |
+--- | --- | --- |
+| layers | Array of Objects | [{id:...,name:...,type:...,has_sublayers:...,sublayers:[{...}....]},...] |
+
+Example: [https://portal.midatlanticocean.org/data_manager/get_layers_for_theme/1](https://portal.midatlanticocean.org/data_manager/get_layers_for_theme/1)
