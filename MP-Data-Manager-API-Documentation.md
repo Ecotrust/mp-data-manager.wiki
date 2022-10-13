@@ -153,14 +153,14 @@ JSON Response:
 |wms_additional|string/null|"&styles=boxfill/rainbow&colorscalerange=3,30&ABOVEMAXCOLOR=transparent&BELOWMINCOLOR=transparent&elevation=-0.9875&autoscalerange=false"|Additional custom query string arguments to be passed to configure requests|
 |wms_info|boolean|false|enable Feature Info requests on click|
 |wms_info_format|string/null|"test/xml"|Available supported feature info formats|
-|[Deprecated] utfurl|string/null|null|Endpoint for UTF Grid if supported|
+|utfurl|string/null|null|DEPRECATED: Endpoint for UTF Grid if supported|
 |sublayers|array of JSON Objects|[{id:4668,is_sublayer:true,name:"Indigenous Languages"...},...]|Detailed list of sublayers if layer is a parent layer|
 |companion_layers|array of JSON Objects|[{id:4888,name:"Unsurveyed area (avian, annual)"...},...]|Detailed list of any associated companion layers|
 |has_companion|boolean|false|Presence/absence indicator for companion layers|
 |queryable|boolean|false|Select when layers are queryable - e.g. MDAT and CAS|
 |legend|string|"http://portal.midatlanticocean.org/static/legends/BroadCoralTiles500m.png"|Location of a static legend image to override any automatic legends|
 |legend_title|string|'Atlantic Mackerel 2007-2020'|Optional override for Legend Title|
-|legend_subtitle|string|'mg Carbon/m<sup>2</sup>/day'|Optional additional subtitle to place before legend|
+|legend_subtitle|string|`'mg Carbon/m<sup>2</sup>/day'`|Optional additional subtitle to place before legend|
 |show_legend|boolean|true|Set to false to prevent displaying any legends for the layer|
 |description|string|"The purpose of a core abundance area map is to represent the smallest area containing 50% of the predicted abundance of each species. Summing all the cells..."|A description of the layer, it's content, and/or it's methods|
 |overview|string|"Coastal waterfowl species include Black scoter, Common eider, Common loon..."|Information about the data displayed in the layer|
@@ -173,9 +173,28 @@ JSON Response:
 |source|string (url)|"https://seamap.env.duke.edu/models/mdat/"|Link to where the data can be found/explored|
 |tiles|string|"coastal-waterfowl-core-abundance-area-mid-atlantic-scale-v2-staging-11041104"|Sluggified layer identifier to display API info for how to include layer in OpenLayers apps|
 |label_field|string|"Name"|Which field should be used for labels and feature identification in reports|
+|attributes|JSON Object|{compress_attributes:false,event:'click',attributes:[{display:'...',field:'...',precision:null},...],mouseover_attribute:'',preserved_format_attributes:[]}|Information about any custom attribute reporting for the layer|
+|lookups|JSON object|{field:'Type',details:[{value:'...',color:'...',stroke_color:null,stroke_width:null,dashstyle:'solid',fill:true,graphic:null,graphic_scale:null},...]}|Information about any custom cartography to be applied to vector/vector-tile layers|
+|minZoom|float|8.0|The furthest zoom level out a user should still see this layer rendered|
+|maxZoom|float|17.0|The furthest zoom level in a user should still see this layer rendered|
+|custom_style|string/null|'color'|Select layers have custom styling this unlocks (Native-Land.ca). 'random' may be used to apply random colors to each feature|
+|outline_color|string|'#727371'|Color to be used for rendering stokes for a vector layer with lines or polygons|
+|outline_opacity |float|0.8|DEPRECATED: Opacity with which to render vector strokes. NOTE: This is not a valid style: fill can have an opacity, otherwise use the layer opacity to style strokes|
+|outline_width|int/null|3|Vector stroke width|
+|point_radius|int/null|3|Used only for for rendering Point vector layers|
+|color|string/null|"#D5CEF0"|Vector Fill Color|
+|fill_opacity|float|0.8|Vector fill opacity from 0 to 1|
+|graphic|string/null|""|Link to an image to use for rendering point data in a vector|
+|graphic_scale|int|1|How to scale the graphic image rendered for points on a vector layer|
+|opacity|float|0.5|Layer opacity from 0 to 1|
+|annotated|boolean|false|If true, try to render text labels|
+|is_disabled|boolean|false|DEPRECATED: No layers use this, and no logic exists to act on this|
+|disabled_message|string/null|null|DEPRECATED: used to alert users about layers temporarily unavailable due to events like government shutdowns -- now we use a site-wide disclaimer|
+|data_url|string/null (url)|"/data-catalog/conservation/#layer-info-coastal-waterfowl-core-abundance-area-mid-atlantic-scale-v2-staging-11041104"|Link to view the layer details in built-in data catalog|
+|is_multilayer|boolean|false|Indicates if layer is a visible data layer in a slider|
+|is_multilayer_parent|boolean|false|Indicates if layer is the primary record for a set of slider layers|
+|associated_multilayers|JSON object|{January:{All:5326,Cargo:5338,Passenger:5350,...},...}|Object describing the dimensions used for a slider (multilayer_parent) with node values representing layer ids|
+|Catalog_html|string|`"\n  <div class=\"link-bar\">\n    <span data-toggle=\"tooltip\" data-placement=\"bottom\" title=\"View in Marine Planner\">\n..."`| HTML to display layer as a catalog record|
+|parent|JSON object|{id:839,name:"Birds",order:10,...}|Layer details for parent if this layer is a sublayer|
 
-
-
-
-
-
+Example: [https://portal.midatlanticocean.org/data_manager/get_layer_details/5422](https://portal.midatlanticocean.org/data_manager/get_layer_details/5422)
