@@ -105,4 +105,5 @@ JSON Request Status:
 | Argument | Type | Example |
 --- | --- | --- |
 | [layer_name] | JSON Object | {layer:{id:...,name:...,has_sublayers:...,sublayers:[...]},theme:{id:...,name:...,description:...}}|
+
 Example: [https://portal.midatlanticocean.org/data_manager/get_layer_search_data](https://portal.midatlanticocean.org/data_manager/get_layer_search_data)
