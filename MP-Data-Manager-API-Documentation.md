@@ -23,9 +23,9 @@ A simple ViewSet for Layers
 Updates the details of a particular layer via POST.
 
 #### Arguments
-|Argument |Format |View |Example |
---- | --- | --- | ---|
-|layer_id|string `[A-Za-z0-9_-]+`|update_layer| 3971|
+|Argument |Format |Example |
+--- | --- | ---|
+|layer_id|string `[A-Za-z0-9_-]+`| 3971|
 
 #### Output
 JSON Request Status:
@@ -38,4 +38,25 @@ JSON Request Status:
 | themes | array | [ {...},{...},...] |
 
 #### Examples
-TBH: This might not be used anymore.
+TBH: This doesn't seem to be used anymore.
+
+### [DEPRECATED] data_manager/layer
+Create a new layer via POST
+#### Arguments
+|Argument |Format |Example |
+--- | --- | ---|
+|url|string| [https://coast.noaa.gov/arcgis/rest/services/MarineCadastre/2015VesselTransitCounts_AllVessels/MapServer/](https://coast.noaa.gov/arcgis/rest/services/MarineCadastre/2015VesselTransitCounts_AllVessels/MapServer/)|
+|name|string| New Layer|
+|layer_type| string | 'ArcREST' |
+|themes|array|[0,4,27]|
+
+For 'layer_type' values, please review your local settings for "LAYER_TYPE_CHOICES"
+#### Output
+JSON Request Status:
+| Argument | Type | Example |
+--- | --- | --- |
+| status_code | int | 200 |
+| success | boolean | True |
+| message | string | 'Saved Successfully' |
+| layer | JSON object | {...} |
+| themes | array | [ {...},{...},...] |
