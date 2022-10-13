@@ -173,8 +173,8 @@ JSON Response:
 |source|string (url)|"https://seamap.env.duke.edu/models/mdat/"|Link to where the data can be found/explored|
 |tiles|string|"coastal-waterfowl-core-abundance-area-mid-atlantic-scale-v2-staging-11041104"|Sluggified layer identifier to display API info for how to include layer in OpenLayers apps|
 |label_field|string|"Name"|Which field should be used for labels and feature identification in reports|
-|attributes|JSON Object|{compress_attributes:false,event:'click',attributes:[{display:'...',field:'...',precision:null},...],mouseover_attribute:'',preserved_format_attributes:[]}|Information about any custom attribute reporting for the layer|
-|lookups|JSON object|{field:'Type',details:[{value:'...',color:'...',stroke_color:null,stroke_width:null,dashstyle:'solid',fill:true,graphic:null,graphic_scale:null},...]}|Information about any custom cartography to be applied to vector/vector-tile layers|
+|attributes|JSON Object|{compress_attributes:false, event:'click', attributes:[{ display:'...', field:'...', precision:null },...], mouseover_attribute:'', preserved_format_attributes:[]}|Information about any custom attribute reporting for the layer|
+|lookups|JSON object|{field:'Type',details:[{value:'...', color:'...', stroke_color:null, stroke_width:null, dashstyle:'solid', fill:true, graphic:null, graphic_scale:null },...]}|Information about any custom cartography to be applied to vector/vector-tile layers|
 |minZoom|float|8.0|The furthest zoom level out a user should still see this layer rendered|
 |maxZoom|float|17.0|The furthest zoom level in a user should still see this layer rendered|
 |custom_style|string/null|'color'|Select layers have custom styling this unlocks (Native-Land.ca). 'random' may be used to apply random colors to each feature|
