@@ -198,3 +198,26 @@ JSON Response:
 |parent|JSON object|{id:839,name:"Birds",order:10,...}|Layer details for parent if this layer is a sublayer|
 
 Example: [https://portal.midatlanticocean.org/data_manager/get_layer_details/5422](https://portal.midatlanticocean.org/data_manager/get_layer_details/5422)
+
+### /data_manager/wms_capabilities
+This is used to query a WMS layer for its capabilities to help fill out the admin layer form WMS details.
+#### Arguments
+|Argument |Format |Example |
+--- | --- | ---|
+|url (query string)|string (encoded URL)| "https%3A%2F%2Ftds.marine.rutgers.edu%2Fthredds%2Fwms%2Froms%2Fdoppio%2FDopAnV2R3-ini2007_da%2Fmon_ens_means"|
+
+#### Output
+JSON Response:
+| Argument | Type | Example |
+--- | --- | --- |
+| layers | Array of strings | ["v","h","f","pm",...] |
+|formats|Array of strings | ["image/png", "image/png;mode=32bit", "image/gif", ...]|
+|version|string|"1.1.1"|
+|styles|JSON Object| {v: {boxfill/rainbow: { title: "boxfill/rainbow", legend: "https://tds.marine.rutgers.edu/thredds/wms/roms/doppio/DopAnV2R3-ini2007_da/mon_ens_means?REQUEST=GetLegendGraphic&LAYER=v&PALETTE=rainbow"}, ...}|
+|srs|JSON Object|{v:["EPSG:4326","EPSG:3409",...], ...}|
+|queryable|Array of strings| ["v","h",...]|
+|time|JSON Object|{v:{positions ["\n 2006...",...], default: "2006-12-17T12:00:00.000Z", field: null}, ...}|
+|capabilities| JSON Object | {featureInfo: {available: true, formats: ["image/png", "text/xml"]}}|
+
+
+Example: [https://portal.midatlanticocean.org/data_manager/wms_capabilities/?url=https%3A%2F%2Ftds.marine.rutgers.edu%2Fthredds%2Fwms%2Froms%2Fdoppio%2FDopAnV2R3-ini2007_da%2Fmon_ens_means](https://portal.midatlanticocean.org/data_manager/wms_capabilities/?url=https%3A%2F%2Ftds.marine.rutgers.edu%2Fthredds%2Fwms%2Froms%2Fdoppio%2FDopAnV2R3-ini2007_da%2Fmon_ens_means)
