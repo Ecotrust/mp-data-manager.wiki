@@ -28,7 +28,7 @@ Updates the details of a particular layer via POST.
 |layer_id|string `[A-Za-z0-9_-]+`| 3971|
 
 #### Output
-JSON Request Status:
+JSON Response:
 | Argument | Type | Example |
 --- | --- | --- |
 | status_code | int | 200 |
@@ -52,7 +52,7 @@ Create a new layer via POST
 
 For 'layer_type' values, please review your local settings for "LAYER_TYPE_CHOICES"
 #### Output
-JSON Request Status:
+JSON Response:
 | Argument | Type | Example |
 --- | --- | --- |
 | status_code | int | 200 |
@@ -68,7 +68,7 @@ Get JSON of all Layers, Themes, and current state via GET
 --- | --- | ---|
 | None | N/A | N/A|
 #### Output
-JSON Request Status:
+JSON Response:
 | Argument | Type | Example |
 --- | --- | --- |
 | state | JSON Object | {} |
@@ -87,7 +87,7 @@ Get JSON of all Themes via GET
 --- | --- | ---|
 | None | N/A | N/A|
 #### Output
-JSON Request Status:
+JSON Response:
 | Argument | Type | Example |
 --- | --- | --- |
 | themes | Array of Objects | [{id:1, name: "administrative", display_name: "Administrative", is_visible: true},{...},...]|
@@ -101,7 +101,7 @@ Get JSON Object of all layers ordered by name to support typeahead search field 
 --- | --- | ---|
 | None | N/A | N/A|
 #### Output
-JSON Request Status:
+JSON Response:
 | Argument | Type | Example |
 --- | --- | --- |
 | [layer_name] | JSON Object | {layer:{id:...,name:...,has_sublayers:...,sublayers:[...]},theme:{id:...,name:...,description:...}}|
@@ -117,7 +117,7 @@ Provided a Theme ID, retrieve a JSON representation of the Theme's layers via GE
 |themeID|string | 1|
 
 #### Output
-JSON Request Status:
+JSON Response:
 | Argument | Type | Example |
 --- | --- | --- |
 | layers | Array of Objects | [{id:...,name:...,type:...,has_sublayers:...,sublayers:[{...}....]},...] |
