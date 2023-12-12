@@ -137,6 +137,7 @@ JSON Response:
 | Argument | Type | Example | Notes|
 --- | --- | --- | --- |
 |id|int|4046| The primary key for the layer|
+|uuid|string|"8ce5a282-2586-4885-a5b3-e6bc5d174f00"|A unique ID for the layer|
 |name|string|"116th Districts"|The name of the layer|
 |order|int|10|The relative order the layer should appear under the theme|
 |arcgis_layers|int/string/null|"0,12,24"|If layer is ArcREST or ArcFeatureServer, the ID(s) of the layer(s) to pull. If null, 0 is assumed. If multiple, comma separated.|
